@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Healthcare App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-home"></i> Welcome, {{ username }}!</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Symptom Checker Card -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-stethoscope fa-3x mb-3 text-primary"></i>
+                                <h5 class="card-title">Symptom Checker</h5>
+                                <p class="card-text">Check your symptoms and get possible diagnoses.</p>
+                                <a href="{{ url_for('symptom_checker_page') }}" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right"></i> Go to Symptom Checker
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medicine Search Card -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-pills fa-3x mb-3 text-primary"></i>
+                                <h5 class="card-title">Medicine Search</h5>
+                                <p class="card-text">Search for medicines and their uses.</p>
+                                <a href="{{ url_for('medicine_search_page') }}" class="btn btn-primary">
+                                    <i class="fas fa-arrow-right"></i> Go to Medicine Search
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats Section -->
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Total Diseases in Database
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">500+</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-database fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Available Medicines
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">1000+</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-pills fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            Registered Users
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">100+</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+:root {
+    --primary-color: #c5f310;
+    --secondary-color: #1cc88a;
+    --background-color: #f8f9fc;
+}
+
+body {
+    background-color: var(--background-color);
+}
+
+.navbar {
+    background-color: var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.card {
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: white;
+}
+/* Card borders */
+.border-left-primary {
+    border-left: .25rem solid var(--primary-color) !important;
+}
+
+.border-left-success {
+    border-left: .25rem solid var(--secondary-color) !important;
+}
+
+.border-left-info {
+    border-left: .25rem solid #b3cc36 !important;
+}
+
+/* Text colors */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-success {
+    color: var(--secondary-color) !important;
+}
+
+.text-info {
+    color: #c1ef0a !important;
+}
+
+.text-gray-300 {
+    color: #dddfeb !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+/* Font sizes */
+.text-xs {
+    font-size: .7rem;
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Icons */
+.fa-3x {
+    margin-bottom: 1rem;
+}
+
+/* Spacing */
+.py-2 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+}
+/* Medicine card styles */
+.card-body .row {
+    align-items: center;
+}
+
+.card-body img {
+    max-height: 150px;
+    object-fit: cover;
+}
+
+.badge {
+    font-size: 0.9em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .card-body .row {
+        flex-direction: column;
+    }
+    .card-body .col-md-4 {
+        margin-bottom: 1rem;
+    }
+}

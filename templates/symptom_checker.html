@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fas fa-stethoscope"></i> Symptom Checker</h4>
+    </div>
+    <div class="card-body">
+        <form id="symptomForm" method="POST" action="{{ url_for('symptom_checker') }}">
+            <div class="mb-3">
+                <label for="symptoms" class="form-label">Enter Symptoms (comma-separated)</label>
+                <input type="text" class="form-control" id="symptoms" name="symptoms" 
+                       placeholder="fever, headache, cough" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Check Symptoms
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div id="symptomResults" class="mt-4"></div>
+        {% endblock %}
+        
+        {% block extra_js %}
+        <script>
+        document.getElementById('symptomForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            axios.post('{{ url_for("symptom_checker") }}', formData)
+                .then(response => {
+                    document.getElementById('symptomResults').innerHTML = response.data;
+                })
+                .catch(error => console.error('Error:', error));
+        });
+        </script>
+        {% endblock %}

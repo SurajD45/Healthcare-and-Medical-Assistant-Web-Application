@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="fas fa-pills"></i> Medicine Search</h4>
+    </div>
+    <div class="card-body">
+        <form id="medicineForm" method="POST" action="{{ url_for('search_medicines') }}">
+            <div class="mb-3">
+                <label for="condition" class="form-label">Enter Condition or Medicine Name</label>
+                <input type="text" class="form-control" id="condition" name="condition" 
+                       placeholder="e.g., headache, aspirin" required>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search Medicines
+            </button>
+        </form>
+    </div>
+</div>
+<div id="medicineResults" class="mt-4"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('medicineForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    axios.post('{{ url_for("search_medicines") }}', formData)
+        .then(response => {
+            document.getElementById('medicineResults').innerHTML = response.data;
+        })
+        .catch(error => console.error('Error:', error));
+});
+</script>
+{% endblock %}
